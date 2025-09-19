@@ -76,6 +76,12 @@ spec:
 {{- if $tolerations }}
       tolerations:
 {{ $tolerations | indent 8 }}
+{{- if $daemonset.hostNetwork }}
+      hostNetwork: {{ $daemonset.hostNetwork }}
+{{- end }}
+{{- if $daemonset.dnsPolicy }}
+      dnsPolicy: {{ $daemonset.dnsPolicy }}
+{{- end }}
 {{- end }}
       securityContext:
         {{- toYaml $daemonset.securityContext | nindent 8 }}
